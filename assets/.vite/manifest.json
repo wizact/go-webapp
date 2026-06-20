@@ -1,15 +1,15 @@
 {
-  "_preload-helper-Bnzxvdnn.js": {
-    "file": "preload-helper-Bnzxvdnn.js",
+  "_preload-helper-CtLi-AwO.js": {
+    "file": "preload-helper-CtLi-AwO.js",
     "name": "preload-helper"
   },
   "views/scripts/index.ts": {
-    "file": "index-ydDvXx-c.js",
+    "file": "index-BMQ59-S0.js",
     "name": "index",
     "src": "views/scripts/index.ts",
     "isEntry": true,
     "imports": [
-      "_preload-helper-Bnzxvdnn.js"
+      "_preload-helper-CtLi-AwO.js"
     ],
     "dynamicImports": [
       "views/scripts/modules/counter.ts",
@@ -23,7 +23,7 @@
     "src": "views/scripts/module-loader.ts",
     "isEntry": true,
     "imports": [
-      "_preload-helper-Bnzxvdnn.js"
+      "_preload-helper-CtLi-AwO.js"
     ]
   },
   "views/scripts/modules/counter.ts": {
@@ -33,7 +33,7 @@
     "isDynamicEntry": true
   },
   "views/scripts/modules/main.ts": {
-    "file": "main-CKacTjFM.js",
+    "file": "main-D4O4V5b2.js",
     "name": "main",
     "src": "views/scripts/modules/main.ts",
     "isDynamicEntry": true,
@@ -41,7 +41,7 @@
       "views/scripts/modules/counter.ts"
     ],
     "css": [
-      "main-DgfaKzuZ.css"
+      "main-_5XQJEf0.css"
     ]
   },
   "views/scripts/modules/navigation.ts": {

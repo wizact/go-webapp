@@ -4,19 +4,13 @@ package main
 
 import (
 	"embed"
-	"net/http"
 
-	"github.com/labstack/echo/v4"
-	"github.com/labstack/echo/v4/middleware"
+	"github.com/labstack/echo/v5"
 )
 
-//go:embed assets/**
+//go:embed assets
 var PublicFS embed.FS
 
-func publicMiddleware() echo.MiddlewareFunc {
-	return middleware.StaticWithConfig(middleware.StaticConfig{
-		Root:       "assets",
-		Browse:     false,
-		Filesystem: http.FS(PublicFS),
-	})
+func setupStaticFiles(e *echo.Echo) {
+	e.StaticFS("/assets", echo.MustSubFS(PublicFS, "assets"))
 }
