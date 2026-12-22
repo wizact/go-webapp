@@ -7,4 +7,7 @@ require (
 	github.com/labstack/echo/v5 v5.2.1
 )
 
-require golang.org/x/time v0.14.0 // indirect
+require (
+	golang.org/x/net v0.55.0 // indirect
+	golang.org/x/time v0.14.0 // indirect
+)
