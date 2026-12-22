@@ -11,7 +11,7 @@ live/clean:
 	@rm -rf ./tmp
 
 live/vite:
-	npx vite build
+	npx vite build --watch
 
 live/server: live/clean
 	air

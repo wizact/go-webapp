@@ -1,0 +1,48 @@
+ENV := $(if $(ENV),$(ENV),$(shell echo 'development'))
+
+.PHONY: live/clean live/vite live/server live/templ live/tailwind live build/clean build
+
+ec:
+	@echo $(ENV)
+
+# Clean removes the tmp directory used by air
+live/clean:
+	@rm -rf ./tmp
+
+# Vite in watch mode - rebuilds JS/TS on change and updates manifest.json
+live/vite:
+	npx vite build --watch
+
+# Air watches Go files and restarts server
+live/server: live/clean
+	air
+
+# Templ watches .templ files, generates Go code, and notifies proxy for HMR
+live/templ:
+	templ generate --watch --proxy=http://localhost:1323 -v
+
+# Tailwind watches CSS files and regenerates styles
+live/tailwind:
+	npx tailwindcss -i views/css/global.css -o assets/styles/global.css --watch
+
+# Live reload orchestration - runs all watchers in parallel
+# HMR flow:
+# - TS changes → vite rebuilds → manifest.json updated → browser HMR via templ proxy
+# - CSS changes → tailwind rebuilds → browser HMR via templ proxy
+# - Templ changes → templ generates Go → air rebuilds → server restarts
+# - Go changes → air rebuilds → server restarts
+live:
+	make -j4 live/templ live/server live/tailwind live/vite
+
+
+build/clean:
+	@rm -rf ./out
+
+build: live/clean build/clean
+	mkdir -p ./out/
+	templ generate -v
+	npx tailwindcss -i views/css/global.css -o assets/styles/global.css --minify
+	npx vite build
+	cp -r ./public/** ./assets/
+	cp -rp ./assets ./out
+	go build -tags 'prod' -o ./out/main ./
